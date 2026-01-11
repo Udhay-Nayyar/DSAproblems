@@ -1,0 +1,80 @@
+geeksforgeeks
+Search...
+Courses
+Get 90% Refund
+Tutorials
+Practice
+Jobs
+
+31
+avatar
+
+
+Refresh
+
+Time (IST)	Status	Marks	Lang	Test Cases	Code
+2025-12-29 16:51:54	Correct	
+4
+cpp	1113 / 1113	View
+2025-12-29 16:51:15	Wrong	
+0
+cpp	0 / 1113	View
+2025-12-29 16:50:42	Wrong	
+0
+cpp	0 / 1113	View
+C++ (17)
+
+
+
+
+
+
+
+Custom Input
+class Solution {
+  public:
+    vector<double> getMedian(vector<int> &arr) {
+        // code here
+        priority_queue<int>maxHeap;
+        priority_queue<int,vector<int>,greater<int>>minHeap;
+        
+        maxHeap.push(arr[0]);
+        vector<double>v;
+        int  n = arr.size();
+        v.push_back(maxHeap.top());
+        for(int i = 1 ; i < n ; ++i){
+            int ele = arr[i];
+            if(ele > maxHeap.top()){
+                minHeap.push(ele);
+            }
+            else{
+                maxHeap.push(ele);
+            }
+            
+            int sizeCheck = maxHeap.size() -  minHeap.size();
+            
+            if(sizeCheck == 2){
+                int maxh = maxHeap.top();
+                maxHeap.pop();
+                minHeap.push(maxh);
+            }
+            else if(sizeCheck == -1){
+                int minh = minHeap.top();
+                minHeap.pop();
+                maxHeap.push(minh);
+            }
+            
+            sizeCheck = maxHeap.size() -  minHeap.size();
+             
+            if( sizeCheck == 1){
+                v.push_back(maxHeap.top());
+            }
+            else{
+                double median = ((double)maxHeap.top()+minHeap.top())/2;
+                v.push_back(median);
+            }
+        }
+        
+        return v;
+    }
+};
